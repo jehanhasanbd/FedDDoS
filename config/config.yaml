@@ -1,0 +1,110 @@
+# Project Configuration
+project:
+  name: "DoS Attack Classification Research"
+  version: "1.0.0"
+  author: "Research Team"
+  description: "Multi-class DoS attack classification using hierarchical approach"
+
+# Data Configuration
+data:
+  raw_path: "data/raw/"
+  processed_path: "data/processed/"
+  synthetic_path: "data/synthetic/"
+  results_path: "data/results/"
+  target_column: "Attack Type"
+  test_size: 0.2
+  random_state: 42
+  # List all your dataset files here
+  datasets:
+    - "ACK_fragmentation_merge.csv"
+    - "DDoS-ICMP_Fragmentation_merge.csv"
+    - "DDoS_PSHACK_FLOOD_merge.csv"
+    - "DDoS_RSTFINFLOOD_merge.csv"
+    - "HTTP_flood_merge.csv"
+    - "ICMP_flood_merge.csv"
+    - "SlowLoris_merge.csv"
+    - "SYN_flood_merge.csv"
+    - "SynonymousIP_flood_merge.csv"
+    - "TCP_flood_merge.csv"
+    - "UDP_flood_merge.csv"
+    - "Udp_fragmentation_merge.csv"
+  drop_columns:
+    - 'Serial No'
+    - 'ece_flag_number'
+    - 'cwr_flag_number'
+    - 'Telnet'
+    - 'SMTP'
+    - 'SSH'
+    - 'IRC'
+    - 'DHCP'
+    - 'IGMP'
+
+# Preprocessing Configuration
+preprocessing:
+  iqr_factor: 3
+  handle_infinite: true
+  handle_nan: true
+  handle_duplicates: true
+
+# Synthetic Data Generation
+synthetic:
+  epochs: 20
+  batch_size: 500
+  enforce_rounding: true
+  target_size: 94054
+
+# Model Configuration
+models:
+  binary_classes:
+    - 'SYN flood'
+    - 'SynonymousIP flood'
+
+  hierarchical:
+    main_model:
+      type: "xgboost"
+      params:
+        n_estimators: 391
+        max_depth: 15
+        learning_rate: 0.0333
+        subsample: 0.7808
+        colsample_bytree: 0.6355
+        gamma: 0.5978
+        min_child_weight: 5
+        objective: "multi:softprob"
+        tree_method: "hist"
+
+    binary_model:
+      type: "randomforest"
+      params:
+        n_estimators: 669
+        max_depth: 48
+        min_samples_split: 13
+        min_samples_leaf: 10
+        bootstrap: true
+
+# Training Configuration
+training:
+  optimize_hyperparameters: false
+  n_trials: 20
+  cv_folds: 5
+  early_stopping_rounds: 50
+
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+    - "roc_auc"
+  plots:
+    - "confusion_matrix"
+    - "roc_curve"
+    - "learning_curve"
+    - "feature_importance"
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/research.log"

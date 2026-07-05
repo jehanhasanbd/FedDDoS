@@ -1,0 +1,4 @@
+Class,Precision,Recall,F1,Support
+SynonymousIP flood,1.0,0.7909855727039772,0.8832964204281897,85463
+SYN flood,0.0,0.0,0.0,75262
+TCP flood,0.0,0.0,0.0,58549

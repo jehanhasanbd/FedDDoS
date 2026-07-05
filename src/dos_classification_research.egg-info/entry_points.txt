@@ -1,0 +1,2 @@
+[console_scripts]
+dos-classify = scripts.run_pipeline:main
